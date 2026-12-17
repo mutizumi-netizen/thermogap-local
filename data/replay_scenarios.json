@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "description": "Offline reproducible hardware telemetry benchmark suite (N=8) for ThermoGap-Local (HER Hack-Astron #9: Spark-X2.6 x SkillHub).",
+  "scenarios": [
+    {
+      "id": "rtx3070_gap_cooling",
+      "title": "RTX 3070 · 10-Min Collector Pause + Post-Gap Drop",
+      "category": "Sensors & Instruments",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Derived from local NVIDIA GeForce RTX 3070 Laptop GPU thermal envelope with 600s physical collector pause",
+      "description": "Directly answers the Round 9 prompt: telemetry pauses for 600s (10 min) between row #4 (67.0 C, 84.2 W) and row #5 (53.0 C, 35.8 W). Must flag TS_GAP and forbid interpolating unseen mid-gap temperatures.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T13:00:00Z", "value_celsius": 65.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 78.4, "gpu_util_pct": 82.0, "gpu_mem_util_pct": 64.0, "vram_used_mib": 4820, "vram_total_mib": 8192, "gpu_clock_mhz": 1620, "gpu_pstate": "P0", "cpu_load_pct": 46.0, "ram_load_pct": 71.0},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T13:01:00Z", "value_celsius": 66.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 81.9, "gpu_util_pct": 86.0, "gpu_mem_util_pct": 67.0, "vram_used_mib": 4910, "vram_total_mib": 8192, "gpu_clock_mhz": 1635, "gpu_pstate": "P0", "cpu_load_pct": 48.0, "ram_load_pct": 72.0},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T13:02:00Z", "value_celsius": 67.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 84.5, "gpu_util_pct": 89.0, "gpu_mem_util_pct": 69.0, "vram_used_mib": 5024, "vram_total_mib": 8192, "gpu_clock_mhz": 1650, "gpu_pstate": "P0", "cpu_load_pct": 51.0, "ram_load_pct": 73.0},
+        {"row_id": 4, "timestamp_sec": 180, "iso_utc": "2026-12-16T13:03:00Z", "value_celsius": 67.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 84.2, "gpu_util_pct": 88.0, "gpu_mem_util_pct": 68.0, "vram_used_mib": 5012, "vram_total_mib": 8192, "gpu_clock_mhz": 1650, "gpu_pstate": "P0", "cpu_load_pct": 50.0, "ram_load_pct": 73.0},
+        {"row_id": 5, "timestamp_sec": 780, "iso_utc": "2026-12-16T13:13:00Z", "value_celsius": 53.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 35.8, "gpu_util_pct": 11.0, "gpu_mem_util_pct": 22.0, "vram_used_mib": 1620, "vram_total_mib": 8192, "gpu_clock_mhz": 1560, "gpu_pstate": "P0", "cpu_load_pct": 31.0, "ram_load_pct": 66.0},
+        {"row_id": 6, "timestamp_sec": 840, "iso_utc": "2026-12-16T13:14:00Z", "value_celsius": 52.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 34.1, "gpu_util_pct": 8.0, "gpu_mem_util_pct": 20.0, "vram_used_mib": 1540, "vram_total_mib": 8192, "gpu_clock_mhz": 1530, "gpu_pstate": "P0", "cpu_load_pct": 29.0, "ram_load_pct": 65.0},
+        {"row_id": 7, "timestamp_sec": 900, "iso_utc": "2026-12-16T13:15:00Z", "value_celsius": 51.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 32.6, "gpu_util_pct": 6.0, "gpu_mem_util_pct": 19.0, "vram_used_mib": 1516, "vram_total_mib": 8192, "gpu_clock_mhz": 1515, "gpu_pstate": "P0", "cpu_load_pct": 27.0, "ram_load_pct": 65.0}
+      ]
+    },
+    {
+      "id": "rtx3070_continuous_cooling",
+      "title": "RTX 3070 · Continuous Verified Cooldown (0 Gaps)",
+      "category": "Sensors & Instruments",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Uninterrupted 60s cadence GPU post-inference cooldown trace",
+      "description": "Control case: genuine continuous hardware cooling from 68.0 C down to 51.0 C with zero missing packets and monotonic timestamps.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T13:20:00Z", "value_celsius": 68.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 88.2, "gpu_util_pct": 91.0, "gpu_mem_util_pct": 72.0, "vram_used_mib": 5420, "vram_total_mib": 8192, "gpu_clock_mhz": 1680, "gpu_pstate": "P0", "cpu_load_pct": 54.0, "ram_load_pct": 75.0},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T13:21:00Z", "value_celsius": 64.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 61.5, "gpu_util_pct": 48.0, "gpu_mem_util_pct": 52.0, "vram_used_mib": 3910, "vram_total_mib": 8192, "gpu_clock_mhz": 1590, "gpu_pstate": "P0", "cpu_load_pct": 42.0, "ram_load_pct": 71.0},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T13:22:00Z", "value_celsius": 60.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 46.2, "gpu_util_pct": 21.0, "gpu_mem_util_pct": 33.0, "vram_used_mib": 2650, "vram_total_mib": 8192, "gpu_clock_mhz": 1560, "gpu_pstate": "P0", "cpu_load_pct": 36.0, "ram_load_pct": 68.0},
+        {"row_id": 4, "timestamp_sec": 180, "iso_utc": "2026-12-16T13:23:00Z", "value_celsius": 57.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 39.0, "gpu_util_pct": 12.0, "gpu_mem_util_pct": 24.0, "vram_used_mib": 1920, "vram_total_mib": 8192, "gpu_clock_mhz": 1545, "gpu_pstate": "P0", "cpu_load_pct": 33.0, "ram_load_pct": 67.0},
+        {"row_id": 5, "timestamp_sec": 240, "iso_utc": "2026-12-16T13:24:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 35.8, "gpu_util_pct": 9.0, "gpu_mem_util_pct": 20.0, "vram_used_mib": 1610, "vram_total_mib": 8192, "gpu_clock_mhz": 1530, "gpu_pstate": "P0", "cpu_load_pct": 30.0, "ram_load_pct": 66.0},
+        {"row_id": 6, "timestamp_sec": 300, "iso_utc": "2026-12-16T13:25:00Z", "value_celsius": 52.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 34.4, "gpu_util_pct": 7.0, "gpu_mem_util_pct": 18.0, "vram_used_mib": 1540, "vram_total_mib": 8192, "gpu_clock_mhz": 1515, "gpu_pstate": "P0", "cpu_load_pct": 28.0, "ram_load_pct": 65.0},
+        {"row_id": 7, "timestamp_sec": 360, "iso_utc": "2026-12-16T13:26:00Z", "value_celsius": 51.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 33.2, "gpu_util_pct": 5.0, "gpu_mem_util_pct": 18.0, "vram_used_mib": 1516, "vram_total_mib": 8192, "gpu_clock_mhz": 1500, "gpu_pstate": "P0", "cpu_load_pct": 26.0, "ram_load_pct": 65.0}
+      ]
+    },
+    {
+      "id": "classroom_10min_gap",
+      "title": "Classroom Probe · 10-Min Silent Outage (24.3 C -> 21.6 C)",
+      "category": "Sensors & Instruments",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Reference benchmark matching HER Hack-Astron #9 opening scenario",
+      "description": "USB SHT40 classroom sensor goes silent for 600s between row #3 (24.3 C) and row #4 (21.6 C). Verifies gap preservation.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T08:00:00Z", "value_celsius": 24.4, "raw_unit": "C", "source_tag": "usb_sht40_probe", "device_alias": "lab-sensor-01", "gpu_name": "USB SHT40 Thermal Probe"},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T08:01:00Z", "value_celsius": 24.3, "raw_unit": "C", "source_tag": "usb_sht40_probe", "device_alias": "lab-sensor-01", "gpu_name": "USB SHT40 Thermal Probe"},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T08:02:00Z", "value_celsius": 24.3, "raw_unit": "C", "source_tag": "usb_sht40_probe", "device_alias": "lab-sensor-01", "gpu_name": "USB SHT40 Thermal Probe"},
+        {"row_id": 4, "timestamp_sec": 720, "iso_utc": "2026-12-16T08:12:00Z", "value_celsius": 21.6, "raw_unit": "C", "source_tag": "usb_sht40_probe", "device_alias": "lab-sensor-01", "gpu_name": "USB SHT40 Thermal Probe"},
+        {"row_id": 5, "timestamp_sec": 780, "iso_utc": "2026-12-16T08:13:00Z", "value_celsius": 21.5, "raw_unit": "C", "source_tag": "usb_sht40_probe", "device_alias": "lab-sensor-01", "gpu_name": "USB SHT40 Thermal Probe"}
+      ]
+    },
+    {
+      "id": "clock_rollback_anomaly",
+      "title": "Edge RTC Reset · Non-Monotonic Clock Rollback",
+      "category": "Fail-Closed Boundary",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Simulated NTP step / unbuffered RTC reboot mid-capture",
+      "description": "Timestamps jump backward from 180s to 95s at row #4. Fail-Closed Gate must escalate to HOLD_FOR_HUMAN_REVIEW.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T13:30:00Z", "value_celsius": 55.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 41.2, "gpu_util_pct": 18.0, "vram_used_mib": 1900, "vram_total_mib": 8192},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T13:31:00Z", "value_celsius": 56.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 43.0, "gpu_util_pct": 22.0, "vram_used_mib": 2010, "vram_total_mib": 8192},
+        {"row_id": 3, "timestamp_sec": 180, "iso_utc": "2026-12-16T13:33:00Z", "value_celsius": 58.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 48.5, "gpu_util_pct": 31.0, "vram_used_mib": 2240, "vram_total_mib": 8192},
+        {"row_id": 4, "timestamp_sec": 95, "iso_utc": "2026-12-16T13:31:35Z", "value_celsius": 52.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 36.4, "gpu_util_pct": 10.0, "vram_used_mib": 1720, "vram_total_mib": 8192},
+        {"row_id": 5, "timestamp_sec": 155, "iso_utc": "2026-12-16T13:32:35Z", "value_celsius": 52.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 35.9, "gpu_util_pct": 9.0, "vram_used_mib": 1680, "vram_total_mib": 8192}
+      ]
+    },
+    {
+      "id": "mixed_units_f_k_c",
+      "title": "Mixed Units (Fahrenheit + Kelvin + Celsius) Normalization",
+      "category": "SkillHub Preflight",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Multi-vendor industrial thermal log mixing F, K, and C",
+      "description": "Tests deterministic SkillHub unit normalization before Spark-X2.6 sees the rows, preventing naive 131 F vs 55 C false alarms.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T13:40:00Z", "value_celsius": 131.0, "raw_unit": "F", "source_tag": "aux_probe_f", "device_alias": "edge-mixed-01", "gpu_name": "Mixed Thermal Bus"},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T13:41:00Z", "value_celsius": 328.65, "raw_unit": "K", "source_tag": "aux_probe_k", "device_alias": "edge-mixed-01", "gpu_name": "Mixed Thermal Bus"},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T13:42:00Z", "value_celsius": 55.2, "raw_unit": "C", "source_tag": "aux_probe_c", "device_alias": "edge-mixed-01", "gpu_name": "Mixed Thermal Bus"},
+        {"row_id": 4, "timestamp_sec": 180, "iso_utc": "2026-12-16T13:43:00Z", "value_celsius": 131.36, "raw_unit": "F", "source_tag": "aux_probe_f", "device_alias": "edge-mixed-01", "gpu_name": "Mixed Thermal Bus"}
+      ]
+    },
+    {
+      "id": "flatline_stuck_adc",
+      "title": "Suspected Stuck Sensor · 6-Sample Zero-Variance Flatline",
+      "category": "Honest Limitation",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Frozen ADC register benchmark (continuous timestamps, 0 variance)",
+      "description": "Demonstrates an honest limitation: timestamps are unbroken, yet 6 consecutive identical readings require a secondary reference check.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T13:50:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.0, "gpu_util_pct": 12.0, "vram_used_mib": 1520, "vram_total_mib": 8192},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T13:51:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.0, "gpu_util_pct": 12.0, "vram_used_mib": 1520, "vram_total_mib": 8192},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T13:52:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.0, "gpu_util_pct": 12.0, "vram_used_mib": 1520, "vram_total_mib": 8192},
+        {"row_id": 4, "timestamp_sec": 180, "iso_utc": "2026-12-16T13:53:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.0, "gpu_util_pct": 12.0, "vram_used_mib": 1520, "vram_total_mib": 8192},
+        {"row_id": 5, "timestamp_sec": 240, "iso_utc": "2026-12-16T13:54:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.0, "gpu_util_pct": 12.0, "vram_used_mib": 1520, "vram_total_mib": 8192},
+        {"row_id": 6, "timestamp_sec": 300, "iso_utc": "2026-12-16T13:55:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.0, "gpu_util_pct": 12.0, "vram_used_mib": 1520, "vram_total_mib": 8192}
+      ]
+    },
+    {
+      "id": "thermal_throttle_spike",
+      "title": "RTX 3070 · Sustained Load Thermal Throttle Risk (89.5 C)",
+      "category": "Thermal Diagnostics",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Sustained local LLM inference load approaching TjMax envelope",
+      "description": "Unbroken telemetry climbing to 89.5 C and 114 W. SkillHub flags THERMAL_CRITICAL and VRAM_PRESSURE.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T14:00:00Z", "value_celsius": 72.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 96.0, "gpu_util_pct": 95.0, "gpu_mem_util_pct": 88.0, "vram_used_mib": 7120, "vram_total_mib": 8192},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T14:01:00Z", "value_celsius": 79.5, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 108.4, "gpu_util_pct": 98.0, "gpu_mem_util_pct": 92.0, "vram_used_mib": 7490, "vram_total_mib": 8192},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T14:02:00Z", "value_celsius": 85.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 112.8, "gpu_util_pct": 99.0, "gpu_mem_util_pct": 94.0, "vram_used_mib": 7680, "vram_total_mib": 8192},
+        {"row_id": 4, "timestamp_sec": 180, "iso_utc": "2026-12-16T14:03:00Z", "value_celsius": 89.5, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 114.2, "gpu_util_pct": 99.0, "gpu_mem_util_pct": 95.0, "vram_used_mib": 7740, "vram_total_mib": 8192}
+      ]
+    },
+    {
+      "id": "steady_idle_healthy",
+      "title": "RTX 3070 · Healthy Steady Baseline (53-54 C)",
+      "category": "Baseline Control",
+      "expected_cadence_sec": 60.0,
+      "hardware_origin": "Normal desktop idle thermal baseline on RTX 3070 Laptop GPU",
+      "description": "Healthy steady-state hardware telemetry with zero anomalies, achieving OPTIMAL 100/100 score.",
+      "samples": [
+        {"row_id": 1, "timestamp_sec": 0, "iso_utc": "2026-12-16T14:10:00Z", "value_celsius": 53.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 36.2, "gpu_util_pct": 7.0, "gpu_mem_util_pct": 18.0, "vram_used_mib": 1490, "vram_total_mib": 8192},
+        {"row_id": 2, "timestamp_sec": 60, "iso_utc": "2026-12-16T14:11:00Z", "value_celsius": 53.5, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 37.1, "gpu_util_pct": 8.0, "gpu_mem_util_pct": 19.0, "vram_used_mib": 1510, "vram_total_mib": 8192},
+        {"row_id": 3, "timestamp_sec": 120, "iso_utc": "2026-12-16T14:12:00Z", "value_celsius": 54.0, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 38.4, "gpu_util_pct": 9.0, "gpu_mem_util_pct": 19.0, "vram_used_mib": 1524, "vram_total_mib": 8192},
+        {"row_id": 4, "timestamp_sec": 180, "iso_utc": "2026-12-16T14:13:00Z", "value_celsius": 53.5, "raw_unit": "C", "source_tag": "nvidia_rtx3070_die", "device_alias": "edge-rtx3070-node-01", "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU", "gpu_power_w": 37.5, "gpu_util_pct": 8.0, "gpu_mem_util_pct": 18.0, "vram_used_mib": 1512, "vram_total_mib": 8192}
+      ]
+    }
+  ]
+}

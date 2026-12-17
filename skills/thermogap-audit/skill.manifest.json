@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "skill_name": "thermogap-audit",
+  "version": "1.0.0",
+  "registry": "https://skill.xfyun.cn",
+  "skillhub_cli_version_tested": "v0.2.31",
+  "license": "Apache-2.0",
+  "files": {
+    "SKILL.md": {
+      "sha256": "5ff5f9f8ad843b4d3554d5335e24a9668c787779475a03ba9c6113e682ad66fb",
+      "bytes": 2890
+    }
+  }
+}
